@@ -20,22 +20,22 @@ export const links: LinksFunction = () => [
   },
   {
     rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap",
+    href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap",
   },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="bg-background">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
       </head>
-      <body className="p-4 py-14 lg:py-20 max-w-[780px] mx-auto scrollbar-thin" style={{fontFamily: "Syne"}}>
+      <body className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-5 pb-6 pt-4 font-sans text-foreground sm:px-8 sm:pt-6">
         <Navbar />
-        {children}
+        <div className="flex-1">{children}</div>
         <Footer />
         <ScrollRestoration />
         <Scripts />
