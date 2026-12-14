@@ -1,8 +1,9 @@
 import { json, type MetaFunction } from "@remix-run/node";
-import { useLoaderData } from "@remix-run/react";
-import { cms } from "~/lib/cms";
+import { Link, useLoaderData } from "@remix-run/react";
+import { cms, prepareCmsContent } from "~/lib/cms.server";
 
 export async function loader() {
+  await prepareCmsContent();
   const entries = await cms.getEntries("blog");
   const posts = entries
     .filter((entry) => entry.data.status === "published")
@@ -30,7 +31,11 @@ export default function Blog() {
           {posts.map((post) => (
             <li key={post.slug} className="flex flex-col gap-3 py-6 sm:flex-row sm:items-baseline sm:justify-between">
               <div>
-                <h2 className="font-serif text-2xl text-foreground">{post.title}</h2>
+                <h2 className="font-serif text-2xl text-foreground">
+                  <Link className="transition-colors hover:text-accent" to={`/blog/${post.slug}`}>
+                    {post.title}
+                  </Link>
+                </h2>
                 {post.data.description ? <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{post.data.description}</p> : null}
               </div>
               {post.data.date ? <time className="shrink-0 text-sm text-muted" dateTime={post.data.date}>{post.data.date}</time> : null}

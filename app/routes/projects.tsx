@@ -1,9 +1,10 @@
 import { json, type MetaFunction } from "@remix-run/node";
 import { useLoaderData } from "@remix-run/react";
 import ProjectCard from "~/components/ProjectCard";
-import { cms } from "~/lib/cms";
+import { cms, prepareCmsContent } from "~/lib/cms.server";
 
 export async function loader() {
+  await prepareCmsContent();
   const entries = await cms.getEntries("projects");
   const projects = entries
     .filter((entry) => entry.data.status === "published")
