@@ -2,9 +2,11 @@ import { json, type MetaFunction } from "@remix-run/node";
 import { useLoaderData, Link } from "@remix-run/react";
 import ProjectCard from "~/components/ProjectCard";
 import RoleCycler from "~/components/RoleCycler";
-import { cms } from "~/lib/cms";
+import { cms, prepareCmsContent } from "~/lib/cms.server";
 
 export async function loader() {
+  await prepareCmsContent();
+
   const [profile, entries] = await Promise.all([
     cms.getEntry("profile", "charles"),
     cms.getEntries("projects"),
